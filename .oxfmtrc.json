@@ -1,0 +1,3 @@
+{
+  "ignorePatterns": ["dist/**", ".mcp-use/**", "pnpm-lock.yaml", "mcp-env.d.ts"]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "@dataforstartups/mcp",
+  "version": "0.1.0",
+  "description": "DataForStartups MCP server: query and export curated startup, Mac app, design, and MCP directory datasets over Streamable HTTP with OAuth.",
+  "keywords": [
+    "dataforstartups",
+    "manufact",
+    "mcp",
+    "mcp-server",
+    "mcp-use"
+  ],
+  "homepage": "https://dataforstartups.io",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dataforstartups/mcp.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "mcp-use dev",
+    "build": "mcp-use build",
+    "start": "mcp-use start",
+    "deploy": "mcp-use deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke.mjs",
+    "lint": "oxlint",
+    "format": "oxfmt --write",
+    "check": "oxlint && oxfmt --check",
+    "fix": "oxlint --fix && oxfmt --write",
+    "prepare": "lefthook install || true"
+  },
+  "dependencies": {
+    "jose": "^6.1.0",
+    "mcp-use": "^2.14.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@mcp-use/client": "^2.4.4",
+    "@types/node": "^22.15.0",
+    "lefthook": "^2.2.2",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.93.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "packageManager": "pnpm@10.28.2"
+}
