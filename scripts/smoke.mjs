@@ -12,10 +12,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 const PORT = 4322;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const RESOURCE = process.env.MCP_RESOURCE ?? "https://api.dataforstartups.io/mcp";
-const ISSUER = (process.env.OAUTH_ISSUER ?? "https://app.dataforstartups.io/api/auth").replace(
-  /\/+$/u,
-  "",
-);
+const ISSUER = process.env.OAUTH_ISSUER ?? "https://app.dataforstartups.io/api/auth";
 
 const { version } = JSON.parse(await readFile("package.json", "utf-8"));
 const failures = [];

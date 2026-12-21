@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { createPostHogAnalytics } from "../src/analytics.js";
+import { loadConfig } from "../src/config.js";
 import {
   McpToolError,
   extractToolErrorCode,
@@ -18,6 +19,17 @@ import {
   createStaticCredentialProvider,
   createTokenExchangeCredentialProvider,
 } from "../src/upstream-auth.js";
+
+describe("config loading", () => {
+  it("preserves trailing slash in OAUTH_ISSUER while avoiding double slashes in derived endpoints", () => {
+    const cfg = loadConfig({ OAUTH_ISSUER: "https://tenant.auth0.com/" });
+    expect(cfg.oauthIssuer).toBe("https://tenant.auth0.com/");
+    expect(cfg.oauthJwksUri).toBe("https://tenant.auth0.com/.well-known/jwks.json");
+    expect(cfg.oauthTokenEndpoint).toBe("https://tenant.auth0.com/token");
+    expect(cfg.oauthAuthorizationEndpoint).toBe("https://tenant.auth0.com/authorize");
+    expect(cfg.oauthRegistrationEndpoint).toBe("https://tenant.auth0.com/register");
+  });
+});
 
 describe("schema validation", () => {
   it("validates calendar ISO dates and rejects impossible dates", () => {

@@ -26,9 +26,8 @@ const nonEmpty = (value: string | undefined): string | undefined => {
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): McpConfig {
   const mcpResource = nonEmpty(env.MCP_RESOURCE) ?? "https://api.dataforstartups.io/mcp";
-  const oauthIssuer = stripTrailingSlash(
-    nonEmpty(env.OAUTH_ISSUER) ?? "https://app.dataforstartups.io/api/auth",
-  );
+  const oauthIssuer = nonEmpty(env.OAUTH_ISSUER) ?? "https://app.dataforstartups.io/api/auth";
+  const issuerBase = stripTrailingSlash(oauthIssuer);
   const apiBaseUrl = stripTrailingSlash(
     nonEmpty(env.DATAFORSTARTUPS_API_BASE_URL) ?? "https://api.dataforstartups.io",
   );
@@ -36,12 +35,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): McpConfig {
   return {
     mcpResource,
     oauthIssuer,
-    oauthJwksUri: nonEmpty(env.OAUTH_JWKS_URI) ?? `${oauthIssuer}/.well-known/jwks.json`,
-    oauthTokenEndpoint: nonEmpty(env.OAUTH_TOKEN_ENDPOINT) ?? `${oauthIssuer}/token`,
+    oauthJwksUri: nonEmpty(env.OAUTH_JWKS_URI) ?? `${issuerBase}/.well-known/jwks.json`,
+    oauthTokenEndpoint: nonEmpty(env.OAUTH_TOKEN_ENDPOINT) ?? `${issuerBase}/token`,
     oauthAuthorizationEndpoint:
-      nonEmpty(env.OAUTH_AUTHORIZATION_ENDPOINT) ?? `${oauthIssuer}/authorize`,
+      nonEmpty(env.OAUTH_AUTHORIZATION_ENDPOINT) ?? `${issuerBase}/authorize`,
     oauthRegistrationEndpoint:
-      nonEmpty(env.OAUTH_REGISTRATION_ENDPOINT) ?? `${oauthIssuer}/register`,
+      nonEmpty(env.OAUTH_REGISTRATION_ENDPOINT) ?? `${issuerBase}/register`,
     oauthReadScope: nonEmpty(env.OAUTH_READ_SCOPE) ?? "datasets:read",
     oauthExportScope: nonEmpty(env.OAUTH_EXPORT_SCOPE) ?? "datasets:export",
     apiBaseUrl,
