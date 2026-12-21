@@ -41,6 +41,6 @@ pnpm smoke
 
 ## Deployment notes
 
-- Deploy separately from the DataForStartups API on a Node.js >= 22 runtime (or equivalent runtime supporting Streamable HTTP streaming responses and JWKS fetch/caching).
+- Deploy separately from the DataForStartups API on a Node.js >= 22.22.2 runtime (or equivalent runtime supporting Streamable HTTP streaming responses and JWKS fetch/caching).
 - Configure `OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET` for RFC 8693 token exchange (or `UPSTREAM_API_TOKEN` for service-credential mode).
 - See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for the full implementation and release checklist.
