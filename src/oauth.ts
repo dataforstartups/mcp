@@ -64,7 +64,6 @@ export function createDataForStartupsOAuthProvider(
     resource: config.mcpResource,
     resourceName: "DataForStartups",
     serviceDocumentationUrl: new URL("https://dataforstartups.io/docs/connect-your-agent"),
-    requiredScopes: [config.oauthReadScope],
     scopesSupported,
     oauthMetadata,
     createTokenVerifier(resource) {

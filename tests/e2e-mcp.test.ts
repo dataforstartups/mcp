@@ -573,4 +573,41 @@ describe("End-to-end MCP Streamable HTTP lifecycle with real MCP client", () => 
       await client.closeAllSessions();
     }
   });
+
+  it("5. Export-only token can call export_dataset but is denied read tools", async () => {
+    const exportOnlyToken = await mintMcpToken({
+      sub: "user-paid",
+      aud: `${mcpOrigin}/mcp`,
+      scope: "datasets:export",
+    });
+
+    const client = new MCPClient({
+      mcpServers: {
+        dataforstartups: {
+          url: `${mcpOrigin}/mcp`,
+          headers: {
+            Authorization: `Bearer ${exportOnlyToken}`,
+          },
+        },
+      },
+    });
+
+    try {
+      const session = await client.createSession("dataforstartups");
+
+      const exported = await session.callTool("export_dataset", {
+        dataset: "mac-app-directories",
+        format: "csv",
+      });
+      expect(exported.isError).not.toBe(true);
+      const exportData = exported.structuredContent as { url: string; expires_at: string };
+      expect(exportData.url).toBe(
+        "https://downloads.dataforstartups.io/exports/mac-app-directories.csv",
+      );
+
+      await expect(session.callTool("list_datasets", {})).rejects.toThrow(/insufficient scope/iu);
+    } finally {
+      await client.closeAllSessions();
+    }
+  });
 });
