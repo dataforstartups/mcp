@@ -8,5 +8,5 @@
   "env": {
     "builtin": true
   },
-  "ignorePatterns": ["dist/**", ".mcp-use/**"]
+  "ignorePatterns": ["dist/**", ".wrangler/**"]
 }

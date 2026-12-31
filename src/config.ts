@@ -1,55 +1,18 @@
-export interface McpConfig {
-  readonly mcpResource: string;
-  readonly oauthIssuer: string;
-  readonly oauthJwksUri: string;
-  readonly oauthTokenEndpoint: string;
-  readonly oauthAuthorizationEndpoint: string;
-  readonly oauthRegistrationEndpoint: string;
-  readonly oauthReadScope: string;
-  readonly oauthExportScope: string;
-  readonly apiBaseUrl: string;
-  readonly upstreamApiAudience: string;
-  readonly oauthClientId: string | undefined;
-  readonly oauthClientSecret: string | undefined;
-  readonly upstreamApiToken: string | undefined;
+export interface Config {
+  /** The public address of this server. Agents sign in for exactly this one. */
+  readonly mcpUrl: string;
+  readonly apiUrl: string;
+  readonly dashboardUrl: string;
   readonly posthogApiKey: string | undefined;
   readonly posthogHost: string;
-  readonly pricingUrl: string;
 }
 
-const stripTrailingSlash = (value: string): string => value.replace(/\/+$/u, "");
-
-const nonEmpty = (value: string | undefined): string | undefined => {
-  const trimmed = value?.trim();
-  return trimmed ? trimmed : undefined;
-};
-
-export function loadConfig(env: NodeJS.ProcessEnv = process.env): McpConfig {
-  const mcpResource = nonEmpty(env.MCP_RESOURCE) ?? "https://api.dataforstartups.io/mcp";
-  const oauthIssuer = nonEmpty(env.OAUTH_ISSUER) ?? "https://app.dataforstartups.io/api/auth";
-  const issuerBase = stripTrailingSlash(oauthIssuer);
-  const apiBaseUrl = stripTrailingSlash(
-    nonEmpty(env.DATAFORSTARTUPS_API_BASE_URL) ?? "https://api.dataforstartups.io",
-  );
-
+export function loadConfig(env: Record<string, string | undefined>): Config {
   return {
-    mcpResource,
-    oauthIssuer,
-    oauthJwksUri: nonEmpty(env.OAUTH_JWKS_URI) ?? `${issuerBase}/.well-known/jwks.json`,
-    oauthTokenEndpoint: nonEmpty(env.OAUTH_TOKEN_ENDPOINT) ?? `${issuerBase}/token`,
-    oauthAuthorizationEndpoint:
-      nonEmpty(env.OAUTH_AUTHORIZATION_ENDPOINT) ?? `${issuerBase}/authorize`,
-    oauthRegistrationEndpoint:
-      nonEmpty(env.OAUTH_REGISTRATION_ENDPOINT) ?? `${issuerBase}/register`,
-    oauthReadScope: nonEmpty(env.OAUTH_READ_SCOPE) ?? "datasets:read",
-    oauthExportScope: nonEmpty(env.OAUTH_EXPORT_SCOPE) ?? "datasets:export",
-    apiBaseUrl,
-    upstreamApiAudience: nonEmpty(env.UPSTREAM_API_AUDIENCE) ?? apiBaseUrl,
-    oauthClientId: nonEmpty(env.OAUTH_CLIENT_ID),
-    oauthClientSecret: nonEmpty(env.OAUTH_CLIENT_SECRET),
-    upstreamApiToken: nonEmpty(env.UPSTREAM_API_TOKEN),
-    posthogApiKey: nonEmpty(env.POSTHOG_API_KEY),
-    posthogHost: stripTrailingSlash(nonEmpty(env.POSTHOG_HOST) ?? "https://us.i.posthog.com"),
-    pricingUrl: "https://dataforstartups.io/pricing",
+    mcpUrl: env.MCP_URL || "https://api.dataforstartups.io/mcp",
+    apiUrl: (env.API_URL || "https://api.dataforstartups.io").replace(/\/+$/u, ""),
+    dashboardUrl: (env.DASHBOARD_URL || "https://app.dataforstartups.io").replace(/\/+$/u, ""),
+    posthogApiKey: env.POSTHOG_API_KEY || undefined,
+    posthogHost: (env.POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/+$/u, ""),
   };
 }
