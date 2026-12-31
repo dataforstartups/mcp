@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dataforstartups-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  // mcp-use only draws a consent page with React, and people consent at the dashboard.
+  "alias": { "react": "./src/no-react.ts", "react-dom/server": "./src/no-react.ts" },
+  "observability": { "enabled": true },
+  // `pnpm dev`: needs `bun run dev:api` of the dataforstartups repo.
+  "vars": {
+    "MCP_URL": "http://localhost:8788/mcp",
+    "API_URL": "http://localhost:3000",
+    "DASHBOARD_URL": "http://localhost:3001",
+  },
+  "dev": { "port": 8788 },
+  "env": {
+    // Only for us, to try a version against the live API.
+    "test": {
+      "routes": [{ "pattern": "mcp-test.dataforstartups.io", "custom_domain": true }],
+      "vars": { "MCP_URL": "https://mcp-test.dataforstartups.io/mcp" },
+      "services": [{ "binding": "API", "service": "dataforstartups-api" }],
+    },
+    // The address everybody uses. The rest of api.dataforstartups.io stays with the API.
+    "production": {
+      "routes": [
+        { "pattern": "api.dataforstartups.io/mcp*", "zone_name": "dataforstartups.io" },
+        {
+          "pattern": "api.dataforstartups.io/.well-known/oauth-protected-resource*",
+          "zone_name": "dataforstartups.io",
+        },
+      ],
+      "vars": { "MCP_URL": "https://api.dataforstartups.io/mcp" },
+      "services": [{ "binding": "API", "service": "dataforstartups-api" }],
+    },
+  },
+}
